@@ -1,0 +1,36 @@
+eval:
+  suite_name: final_eval_suite
+  output_dir: outputs/eval/final_eval_suite
+
+  models:
+    - name: base
+      path: Qwen/Qwen2-VL-7B-Instruct
+    - name: sft_v0
+      path: outputs/models/model_sft_v0
+    - name: mobile_rl_v1
+      path: outputs/models/model_mobile_rl_v1
+    - name: mobile_desktop_rl_v2
+      path: outputs/models/model_mobile_desktop_rl_v2
+
+  skillbank:
+    path: outputs/skillbank_v0
+    use_skills: true
+    top_k_skills: 5
+
+  environments:
+    - name: mobilegym
+      split: test
+      config: configs/eval/mobilegym_test.yaml
+    - name: osworld
+      split: heldout
+      config: configs/eval/osworld_heldout.yaml
+    - name: macosworld
+      split: test
+      config: configs/eval/macosworld.yaml
+    - name: androidworld
+      split: test
+      config: configs/eval/androidworld.yaml
+
+  runtime:
+    dry_run: false
+    smoke: true

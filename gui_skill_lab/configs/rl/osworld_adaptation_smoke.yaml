@@ -1,0 +1,12 @@
+model:
+  model_name_or_path: outputs/models/model_mobile_desktop_rl_v2
+
+data:
+  train_jsonl: outputs/rl_data/rejection_sft_osworld_source.jsonl
+
+training:
+  output_dir: outputs/models/model_mobile_desktop_rl_v2
+
+runtime:
+  dry_run: true
+  smoke: true

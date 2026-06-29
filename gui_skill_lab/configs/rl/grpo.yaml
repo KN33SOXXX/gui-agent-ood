@@ -1,0 +1,18 @@
+model:
+  model_name_or_path: outputs/models/model_mobile_pref_v1_5
+  model_type: qwen_vl
+
+data:
+  train_jsonl: outputs/rl_data/grpo_mobilegym.jsonl
+
+training:
+  output_dir: outputs/models/model_mobile_rl_v1
+  method: grpo
+  learning_rate: 1.0e-6
+  num_groups_per_step: 4
+  group_size: 8
+  kl_coef: 0.1
+
+runtime:
+  dry_run: false
+  smoke: false

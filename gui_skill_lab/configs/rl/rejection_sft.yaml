@@ -1,0 +1,20 @@
+model:
+  model_name_or_path: outputs/models/model_sft_v0
+  model_type: qwen_vl
+
+data:
+  train_jsonl: outputs/rl_data/rejection_sft_mobilegym.jsonl
+
+training:
+  output_dir: outputs/models/model_mobile_rft_v1
+  method: lora
+  lora_r: 64
+  lora_alpha: 128
+  learning_rate: 5.0e-6
+  num_train_epochs: 1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 4
+
+runtime:
+  dry_run: false
+  smoke: false

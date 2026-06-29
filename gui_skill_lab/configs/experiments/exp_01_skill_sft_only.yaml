@@ -1,0 +1,14 @@
+experiment:
+  name: exp_01_skill_sft_only
+  output_dir: outputs/experiments/exp_01_skill_sft_only
+  seed: 42
+
+stages:
+  - name: build_sft_data
+    enabled: true
+    config: configs/sft/skill_sft_qwen7b.yaml
+    mode: run
+  - name: train_sft
+    enabled: true
+    config: configs/sft/skill_sft_qwen7b.yaml
+    mode: smoke

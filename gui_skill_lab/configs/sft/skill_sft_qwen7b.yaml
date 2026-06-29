@@ -1,0 +1,29 @@
+model:
+  model_name_or_path: Qwen/Qwen2-VL-7B-Instruct
+  model_type: qwen_vl
+  trust_remote_code: true
+
+data:
+  train_jsonl: outputs/sft/skill_sft_v0.jsonl
+  eval_jsonl: outputs/sft/skill_sft_eval.jsonl
+  image_root: /
+  max_seq_length: 4096
+
+training:
+  output_dir: outputs/models/model_sft_v0
+  method: lora
+  lora_r: 64
+  lora_alpha: 128
+  lora_dropout: 0.05
+  learning_rate: 1.0e-5
+  num_train_epochs: 1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  bf16: true
+  gradient_checkpointing: true
+  save_steps: 500
+  logging_steps: 10
+
+runtime:
+  dry_run: false
+  smoke: false

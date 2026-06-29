@@ -1,0 +1,27 @@
+env:
+  name: mobilegym
+  env_url: http://localhost:4173
+  split: train
+  task_ids: []
+  max_tasks: 200
+  max_steps_per_episode: 20
+
+agent:
+  model_path: outputs/models/model_sft_v0
+  skillbank_path: outputs/skillbank_v0
+  top_k_skills: 5
+  use_state_cards: true
+
+sampling:
+  num_instances_per_template: 2
+  num_rollouts_per_instance: 2
+  max_steps_per_episode: 20
+  temperature: 0.7
+  seed: 42
+
+output:
+  rollout_dir: outputs/rollouts/mobilegym_train
+
+runtime:
+  dry_run: false
+  smoke: false

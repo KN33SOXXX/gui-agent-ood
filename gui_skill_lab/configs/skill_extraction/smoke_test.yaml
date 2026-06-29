@@ -1,0 +1,59 @@
+project:
+  name: gui_skill_lab
+  output_dir: outputs/skillbank_v0_smoke
+  random_seed: 42
+
+datasets:
+  - name: opencua
+    root: /home/data/chenjiayu/OBSD/mmMas/gui-agent-ood/data/AgentNet
+    platform: desktop_ubuntu
+    max_trajectories: 20
+    include_domains: []
+  - name: mind2web
+    root: /home/data/chenjiayu/OBSD/mmMas/gui-agent-ood/data/Mind2Web
+    split: train
+    platform: web
+    max_trajectories: 20
+    include_domains: []
+
+sampling:
+  strategy: stratified
+  max_total_trajectories: 40
+  prefer_success: true
+
+segmentation:
+  min_segment_steps: 2
+  max_segment_steps: 12
+  drop_trivial_segments: true
+
+clustering:
+  backend: heuristic
+  min_cluster_size: 2
+  enable_cross_source_alignment: true
+
+contrastive_mining:
+  enable_positive_pairs: true
+  enable_weak_negatives: true
+  enable_hard_negatives: true
+
+visual_grounding:
+  enabled: true
+  copy_images_to_skillbank: true
+  generate_focus_crops: true
+  crop_margin_ratio: 0.20
+  max_keyframes_per_state: 3
+  allow_text_only_fallback: true
+
+mas:
+  backend: heuristic
+  max_skills: 20
+
+utility:
+  enabled: true
+  heldout_ratio: 0.2
+  min_overall_score: 0.3
+
+audit:
+  block_test_split: true
+  fail_on_raw_replay: true
+  fail_on_missing_source_ids: true

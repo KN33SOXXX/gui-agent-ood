@@ -1,0 +1,18 @@
+experiment:
+  name: exp_04_final_ablation
+  output_dir: outputs/experiments/exp_04_final_ablation
+  seed: 42
+
+stages:
+  - name: eval_mobilegym
+    enabled: true
+    config: configs/eval/mobilegym_test.yaml
+    mode: dry_run
+  - name: eval_osworld
+    enabled: true
+    config: configs/eval/osworld_heldout.yaml
+    mode: dry_run
+  - name: eval_all
+    enabled: true
+    config: configs/eval/final_eval_suite.yaml
+    mode: dry_run

@@ -1,0 +1,25 @@
+env:
+  name: osworld
+  split: source
+  task_file: configs/splits/osworld_source_tasks.json
+  max_tasks: 5
+  max_steps_per_episode: 10
+
+agent:
+  model_path: outputs/models/model_mobile_rl_v1
+  skillbank_path: outputs/skillbank_v0
+  top_k_skills: 5
+  use_state_cards: true
+
+sampling:
+  num_rollouts_per_instance: 1
+  max_steps_per_episode: 10
+  temperature: 0.7
+  seed: 42
+
+output:
+  rollout_dir: outputs/rollouts/osworld_source_smoke
+
+runtime:
+  dry_run: false
+  smoke: true

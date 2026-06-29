@@ -1,0 +1,27 @@
+experiment:
+  name: exp_00_smoke_full_pipeline
+  output_dir: outputs/experiments/exp_00_smoke_full_pipeline
+  seed: 42
+
+stages:
+  - name: build_sft_data
+    enabled: true
+    config: configs/sft/skill_sft_smoke.yaml
+
+  - name: train_sft
+    enabled: true
+    config: configs/sft/skill_sft_smoke.yaml
+    mode: dry_run
+
+  - name: infer_on_sample
+    enabled: true
+
+  - name: rollout_mobilegym
+    enabled: true
+    config: configs/rollout/mobilegym_smoke.yaml
+    mode: dry_run
+
+  - name: eval
+    enabled: true
+    config: configs/eval/final_eval_suite.yaml
+    mode: dry_run

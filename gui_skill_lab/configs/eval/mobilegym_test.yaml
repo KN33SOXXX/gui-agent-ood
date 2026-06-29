@@ -1,0 +1,21 @@
+eval:
+  suite_name: mobilegym_test
+  output_dir: outputs/eval/mobilegym_test
+
+  models:
+    - name: base
+      path: Qwen/Qwen2-VL-7B-Instruct
+    - name: sft_v0
+      path: outputs/models/model_sft_v0
+
+  skillbank:
+    path: outputs/skillbank_v0
+    top_k_skills: 5
+    use_skills: true
+
+  environments:
+    - name: mobilegym
+      split: test
+
+  runtime:
+    smoke: true

@@ -1,0 +1,17 @@
+eval:
+  suite_name: osworld_heldout
+  output_dir: outputs/eval/osworld_heldout
+
+  models:
+    - name: sft_v0
+      path: outputs/models/model_sft_v0
+
+  skillbank:
+    path: outputs/skillbank_v0
+
+  environments:
+    - name: osworld
+      split: heldout
+
+  runtime:
+    smoke: true

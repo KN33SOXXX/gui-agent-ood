@@ -1,0 +1,14 @@
+experiment:
+  name: exp_03_osworld_adaptation
+  output_dir: outputs/experiments/exp_03_osworld_adaptation
+  seed: 42
+
+stages:
+  - name: rollout_osworld
+    enabled: true
+    config: configs/rollout/osworld_source.yaml
+    mode: dry_run
+  - name: train_rejection_sft
+    enabled: true
+    config: configs/rl/osworld_adaptation_smoke.yaml
+    mode: dry_run

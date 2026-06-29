@@ -1,0 +1,18 @@
+model:
+  model_name_or_path: outputs/models/model_mobile_rft_v1
+  model_type: qwen_vl
+
+data:
+  train_jsonl: outputs/rl_data/dpo_mobilegym.jsonl
+
+training:
+  output_dir: outputs/models/model_mobile_pref_v1_5_smoke
+  method: dpo
+  beta: 0.1
+  learning_rate: 5.0e-7
+  num_train_epochs: 1
+  per_device_train_batch_size: 1
+
+runtime:
+  dry_run: true
+  smoke: true

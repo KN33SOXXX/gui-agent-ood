@@ -1,0 +1,17 @@
+eval:
+  suite_name: macosworld
+  output_dir: outputs/eval/macosworld
+
+models:
+  - name: sft_v0
+    path: outputs/models/model_sft_v0
+
+skillbank:
+  path: outputs/skillbank_v0
+
+environments:
+  - name: macosworld
+    split: test
+
+runtime:
+  smoke: true

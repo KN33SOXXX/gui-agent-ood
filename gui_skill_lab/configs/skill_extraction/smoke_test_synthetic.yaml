@@ -1,0 +1,59 @@
+project:
+  name: gui_skill_lab
+  output_dir: outputs/skillbank_v0_smoke
+  random_seed: 42
+
+datasets:
+  - name: synthetic_opencua
+    root: tests/fixtures/tiny_dataset
+    platform: desktop_ubuntu
+    max_trajectories: 10
+    include_domains: []
+  - name: synthetic_mind2web
+    root: tests/fixtures/tiny_dataset
+    platform: web
+    split: train
+    max_trajectories: 10
+    include_domains: []
+
+sampling:
+  strategy: stratified
+  max_total_trajectories: 20
+  prefer_success: true
+
+segmentation:
+  min_segment_steps: 1
+  max_segment_steps: 12
+  drop_trivial_segments: false
+
+clustering:
+  backend: heuristic
+  min_cluster_size: 1
+  enable_cross_source_alignment: true
+
+contrastive_mining:
+  enable_positive_pairs: true
+  enable_weak_negatives: true
+  enable_hard_negatives: true
+
+visual_grounding:
+  enabled: true
+  copy_images_to_skillbank: false
+  generate_focus_crops: false
+  crop_margin_ratio: 0.20
+  max_keyframes_per_state: 1
+  allow_text_only_fallback: true
+
+mas:
+  backend: heuristic
+  max_skills: 20
+
+utility:
+  enabled: true
+  heldout_ratio: 0.2
+  min_overall_score: 0.0
+
+audit:
+  block_test_split: false
+  fail_on_raw_replay: false
+  fail_on_missing_source_ids: false

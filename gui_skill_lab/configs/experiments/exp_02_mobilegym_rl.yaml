@@ -1,0 +1,21 @@
+experiment:
+  name: exp_02_mobilegym_rl
+  output_dir: outputs/experiments/exp_02_mobilegym_rl
+  seed: 42
+
+stages:
+  - name: rollout_mobilegym
+    enabled: true
+    config: configs/rollout/mobilegym_train.yaml
+    mode: dry_run
+  - name: build_rejection_sft
+    enabled: true
+    mode: dry_run
+  - name: train_rejection_sft
+    enabled: true
+    config: configs/rl/rejection_sft.yaml
+    mode: dry_run
+  - name: train_dpo
+    enabled: true
+    config: configs/rl/dpo.yaml
+    mode: dry_run
